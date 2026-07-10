@@ -1,0 +1,165 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ═══════════════════════════════════════════════════
+   DARK THEME (default)
+═══════════════════════════════════════════════════ */
+:root,
+[data-theme="dark"] {
+  --bg-primary:    #060b14;
+  --bg-secondary:  #0d1626;
+  --bg-card:       #111927;
+  --bg-hover:      #1a2640;
+  --border:        #1e2f48;
+  --border-bright: #2a3f60;
+
+  --accent-blue:   #3b82f6;
+  --accent-cyan:   #06b6d4;
+  --accent-red:    #ef4444;
+  --accent-orange: #f97316;
+  --accent-green:  #22c55e;
+  --accent-purple: #8b5cf6;
+  --accent-yellow: #eab308;
+
+  --text-primary:   #e2e8f0;
+  --text-secondary: #94a3b8;
+  --text-muted:     #475569;
+
+  --shadow-card: 0 4px 24px rgba(0,0,0,0.4);
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --transition: 0.2s ease;
+}
+
+/* ═══════════════════════════════════════════════════
+   LIGHT THEME
+═══════════════════════════════════════════════════ */
+[data-theme="light"] {
+  --bg-primary:    #f1f5f9;
+  --bg-secondary:  #ffffff;
+  --bg-card:       #ffffff;
+  --bg-hover:      #e2e8f0;
+  --border:        #cbd5e1;
+  --border-bright: #94a3b8;
+
+  --accent-blue:   #2563eb;
+  --accent-cyan:   #0891b2;
+  --accent-red:    #dc2626;
+  --accent-orange: #ea580c;
+  --accent-green:  #16a34a;
+  --accent-purple: #7c3aed;
+  --accent-yellow: #ca8a04;
+
+  --text-primary:   #0f172a;
+  --text-secondary: #475569;
+  --text-muted:     #94a3b8;
+
+  --shadow-card: 0 2px 16px rgba(0,0,0,0.08);
+}
+
+/* ═══════════════════════════════════════════════════
+   SYSTEM / PREFERS-COLOR-SCHEME  (used when data-theme="system")
+═══════════════════════════════════════════════════ */
+@media (prefers-color-scheme: light) {
+  [data-theme="system"] {
+    --bg-primary:    #f1f5f9;
+    --bg-secondary:  #ffffff;
+    --bg-card:       #ffffff;
+    --bg-hover:      #e2e8f0;
+    --border:        #cbd5e1;
+    --border-bright: #94a3b8;
+    --accent-blue:   #2563eb;
+    --accent-cyan:   #0891b2;
+    --accent-red:    #dc2626;
+    --accent-orange: #ea580c;
+    --accent-green:  #16a34a;
+    --accent-purple: #7c3aed;
+    --accent-yellow: #ca8a04;
+    --text-primary:   #0f172a;
+    --text-secondary: #475569;
+    --text-muted:     #94a3b8;
+    --shadow-card: 0 2px 16px rgba(0,0,0,0.08);
+  }
+}
+
+
+/* ═══════════════════════════════════════════════════
+   BASE STYLES
+═══════════════════════════════════════════════════ */
+body {
+  margin: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.6;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+code, .mono {
+  font-family: 'JetBrains Mono', 'Courier New', monospace;
+}
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-primary); }
+::-webkit-scrollbar-thumb { background: var(--border-bright); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--accent-blue); }
+
+/* ═══════════════════════════════════════════════════
+   ANIMATIONS
+═══════════════════════════════════════════════════ */
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.5; transform: scale(0.8); }
+}
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ═══════════════════════════════════════════════════
+   RESPONSIVE BREAKPOINTS
+═══════════════════════════════════════════════════ */
+
+/* Tablet — stack to single column below 900px */
+@media (max-width: 900px) {
+  main > div[style*="grid-template-columns"] {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* Mobile — tighter spacing below 600px */
+@media (max-width: 600px) {
+  main {
+    padding: 12px 10px 40px !important;
+  }
+
+  /* Stat cards: 2-column on mobile */
+  section[style*="grid-template-columns"] {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 8px !important;
+  }
+
+  /* Analytics two-column charts → stack */
+  div[style*="grid-template-columns: 1fr 1fr"] {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* Small mobile — single column stats */
+@media (max-width: 400px) {
+  section[style*="grid-template-columns"] {
+    grid-template-columns: 1fr !important;
+  }
+}
